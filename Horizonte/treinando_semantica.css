@@ -1,0 +1,182 @@
+@charset "UTF-8";
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&family=Varela+Round&display=swap');
+
+/* Configurações gerais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Cores */
+    --cor0: #ebf3c3;
+    --cor1: #DA9F93;
+    --cor2: #048BA8;
+    --cor3: #272D2D;
+    --cor4: #482C3D;
+
+    /* Fontes */
+    --font-padrao: Arial, Verdana, Helvetica, sans-serif;
+    --font-destaque: 'Bebas Neue', sans-serif;
+    --font-arredondada: 'Varela Round', sans-serif;
+    --font-texto: 'Source Serif 4', serif;
+}
+
+/* Corpo da página */
+body {
+    background-color: white;
+    font-family: var(--font-texto);
+}
+
+/* Cabeçalho e navegação */
+.topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+/* Cabeçalho */
+header {
+    margin: 30px;
+    padding: 30px;
+    width: 264px;
+    height: auto;
+    line-height: 1;
+    border: 2px solid var(--cor2);
+    border-width: 0 0 1px 4px;
+    border-radius: 5px;
+    flex-direction: column;
+    
+}
+
+header > h1 {
+    font-family: var(--font-arredondada);
+    color: var(--cor1);
+    padding: 4px;
+    font-weight: bolder;
+    text-align: left;
+}
+
+header > p {
+    font-family: var(--font-destaque);
+    font-weight: lighter;
+    color: var(--cor4);
+}
+
+/* NAVEGAÇÃO — regras gerais */
+
+nav {
+    flex: 1;
+    min-width: 0;
+}
+
+nav ul {
+    display: flex;
+    gap: 15px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav li {
+    flex: 1;
+    text-align: center;
+}
+
+nav a {
+    display: block;
+    padding: 15px 10px;
+    text-decoration: none;
+    color: var(--cor4);
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+nav li > a:hover {
+    color: var(--cor1);
+    border-bottom-color: var(--cor4);
+}
+
+/* TABLETS E TELAS MENORES */
+@media screen and (max-width: 768px) {
+    nav {
+        width: 100%;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    nav li {
+        flex: 1 1 120px;
+    }
+}
+
+/* CELULARES */
+@media screen and (max-width: 480px) {
+    nav ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    nav li {
+        flex: auto;
+        width: 100%;
+    }
+
+    nav a {
+        padding: 12px 10px;
+        text-align: center;
+    }
+}
+
+/* ===== CONTEÚDO (o cabeçalho acima não foi alterado) ===== */
+html { scroll-behavior: smooth; }
+main { color: var(--cor3); line-height: 1.7; font-size: 1.05rem; }
+main > section { padding: 60px max(6%, calc((100% - 1050px) / 2)); }
+main h2 { font-family: var(--font-arredondada); color: var(--cor4); font-size: 1.9rem; line-height: 1.25; margin-bottom: 18px; }
+main h3 { font-family: var(--font-arredondada); color: var(--cor2); line-height: 1.3; margin-bottom: 8px; }
+main p { margin-bottom: 14px; }
+main img { display: block; max-width: 100%; }
+
+#introducao { text-align: center; padding-top: 20px; }
+#introducao p { max-width: 700px; margin: 0 auto 30px; }
+#introducao img { width: 100%; border-radius: 16px; }
+
+#empresa { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; align-content: center; }
+#empresa img { grid-row: 1 / span 3; align-self: center; width: 100%; border-radius: 16px; }
+
+#missao, #visao { display: inline-block; width: 50%; vertical-align: top; padding: 40px 6%; min-height: 240px; background: var(--cor0); }
+#visao { background: #d8ecee; }
+
+#valores ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; list-style: none; }
+#valores li { border-top: 4px solid var(--cor1); background: #faf7f6; padding: 18px; }
+
+#funcao { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; background: #f4f8e2; }
+#funcao > h2, #funcao > p { grid-column: 1 / -1; margin: 0; }
+.servico { background: white; border-radius: 12px; padding: 26px; }
+.servico img { width: 72px; margin-bottom: 14px; }
+
+.marco { border-left: 3px solid var(--cor2); padding: 0 0 20px 24px; position: relative; }
+.marco::before { content: ""; position: absolute; left: -9px; top: 4px; width: 15px; height: 15px; border-radius: 50%; background: var(--cor1); }
+
+#compromisso { background: var(--cor4); color: white; text-align: center; }
+#compromisso h2 { color: var(--cor0); }
+#compromisso p { max-width: 720px; margin-inline: auto; }
+
+#contato address { font-style: normal; }
+#contato a { color: var(--cor2); }
+
+footer { background: var(--cor3); color: white; text-align: center; padding: 30px; line-height: 1.8; }
+
+@media (max-width: 768px) {
+    .topo { flex-direction: column; gap: 0; }
+    #empresa, #funcao { grid-template-columns: 1fr; }
+    #empresa img { grid-row: auto; margin-bottom: 20px; }
+    #missao, #visao { display: block; width: 100%; min-height: 0; }
+}
